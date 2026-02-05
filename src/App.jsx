@@ -289,7 +289,7 @@ const App = () => {
             >
               <div className="card-header">
                 <span className="card-date">Feb 2025</span>
-                <span className="project-tag" style={{ background: '#fef3c7', color: '#d97706' }}>Silver Medal</span>
+                <span className="project-tag" style={{ background: '#dcfce7', color: '#166534' }}>Silver Medal</span>
               </div>
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem' }}>
                 <div style={{ color: 'var(--accent-color)' }}><Palette size={24} /></div>
