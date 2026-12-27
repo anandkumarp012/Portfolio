@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import {
   Github,
   Linkedin,
@@ -25,7 +25,6 @@ import './App.css';
 // Project Images
 import musicImg from './assets/music.png';
 import sentimentImg from './assets/sentiment.png';
-import forecastingImg from './assets/forecasting.png';
 
 const App = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -69,20 +68,20 @@ const App = () => {
       </nav>
 
       <header className="hero">
-        <motion.div
+        <Motion.div
           className="hero-content container"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <motion.span
+          <Motion.span
             className="hero-badge"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
           >
             Available for Internships 2025
-          </motion.span>
+          </Motion.span>
           <h1>Elevating Experiences <br /><span className="gradient-text">With Intelligent Code</span></h1>
           <p>I'm <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Anand Kumar</span>, a Full-Stack Developer & AI Enthusiast specializing in building scalable, user-centric digital solutions.</p>
           <div className="hero-actions">
@@ -93,23 +92,23 @@ const App = () => {
               View Resume <Download size={18} />
             </button>
           </div>
-        </motion.div>
+        </Motion.div>
 
         <div className="scroll-indicator">
-          <motion.div
+          <Motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
             className="mouse"
-          ></motion.div>
+          ></Motion.div>
         </div>
       </header>
 
       <main>
         {/* About Section */}
         <section id="about" className="section container">
-          <motion.h2 className="section-title" {...fadeIn}>Education</motion.h2>
+          <Motion.h2 className="section-title" {...fadeIn}>Education</Motion.h2>
           <div className="grid grid-2">
-            <motion.div
+            <Motion.div
               className="timeline-card glass"
               whileHover={{ y: -5 }}
               {...fadeIn}
@@ -121,9 +120,9 @@ const App = () => {
               <h3 className="card-title">K L University</h3>
               <p className="card-subtitle">B.Tech in Computer Science and Information Technology</p>
               <p style={{ color: 'var(--text-muted)' }}>Hyderabad, India</p>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div
+            <Motion.div
               className="timeline-card glass"
               whileHover={{ y: -5 }}
               {...fadeIn}
@@ -136,16 +135,16 @@ const App = () => {
               <h3 className="card-title">Sree Akshaya Junior College</h3>
               <p className="card-subtitle">Intermediate (Class 12) - Math, Physics, Chemistry</p>
               <p style={{ color: 'var(--text-muted)' }}>Hyderabad, India</p>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
         {/* Skills Section */}
         <section id="skills" className="section glass" style={{ margin: '0 2rem', borderRadius: '40px' }}>
           <div className="container">
-            <motion.h2 className="section-title" {...fadeIn}>Technical Expertise</motion.h2>
+            <Motion.h2 className="section-title" {...fadeIn}>Technical Expertise</Motion.h2>
             <div className="grid grid-3" style={{ marginTop: '2rem' }}>
-              <motion.div className="timeline-card" {...fadeIn}>
+              <Motion.div className="timeline-card" {...fadeIn}>
                 <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Code2 size={32} /></div>
                 <h3>Languages</h3>
                 <div className="skills-container" style={{ justifyContent: 'flex-start', marginTop: '1rem' }}>
@@ -153,9 +152,9 @@ const App = () => {
                     <span key={skill} className="skill-tag">{skill}</span>
                   ))}
                 </div>
-              </motion.div>
+              </Motion.div>
 
-              <motion.div className="timeline-card" {...fadeIn} transition={{ delay: 0.1 }}>
+              <Motion.div className="timeline-card" {...fadeIn} transition={{ delay: 0.1 }}>
                 <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Server size={32} /></div>
                 <h3>Frameworks</h3>
                 <div className="skills-container" style={{ justifyContent: 'flex-start', marginTop: '1rem' }}>
@@ -163,9 +162,9 @@ const App = () => {
                     <span key={skill} className="skill-tag">{skill}</span>
                   ))}
                 </div>
-              </motion.div>
+              </Motion.div>
 
-              <motion.div className="timeline-card" {...fadeIn} transition={{ delay: 0.2 }}>
+              <Motion.div className="timeline-card" {...fadeIn} transition={{ delay: 0.2 }}>
                 <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Cloud size={32} /></div>
                 <h3>Tools & Cloud</h3>
                 <div className="skills-container" style={{ justifyContent: 'flex-start', marginTop: '1rem' }}>
@@ -173,19 +172,20 @@ const App = () => {
                     <span key={skill} className="skill-tag">{skill}</span>
                   ))}
                 </div>
-              </motion.div>
+              </Motion.div>
             </div>
           </div>
         </section>
 
         {/* Projects Section */}
         <section id="projects" className="section container">
-          <motion.h2 className="section-title" {...fadeIn}>Featured Projects</motion.h2>
+          <Motion.h2 className="section-title" {...fadeIn}>Projects</Motion.h2>
           <div className="grid grid-3">
             {[
               {
                 title: "ChatWithMe",
-                img: ChatWithMe,
+                img: '/ChatWithMe.png',
+                tags: ['React 19', 'Node.js', 'Socket.IO', 'MongoDB'],
                 frontend: ["React 19", "Tailwind CSS 4", "Axios", "Lucide React"],
                 backend: ["Node.js and Express 5", "Socket.IO", "MongoDB and Mongoose", "Cloudinary"],
                 desc: "Chat with me is a full-stack messaging application. The React client talks to an Express API for account and message operations, while Socket.IO keeps presence and new-message updates live. MongoDB stores accounts and conversations; Cloudinary stores uploaded images."
@@ -203,7 +203,7 @@ const App = () => {
                 desc: "Interactive music streaming interface with playlist management and intuitive UX."
               }
             ].map((project, i) => (
-              <motion.div
+              <Motion.div
                 key={project.title}
                 className="project-card glass"
                 whileHover={{ y: -10 }}
@@ -222,41 +222,41 @@ const App = () => {
                     <a href="#" className="social-link"><ExternalLink size={18} /></a>
                   </div>
                 </div>
-              </motion.div>
+              </Motion.div>
             ))}
           </div>
         </section>
 
         {/* Achievements Section */}
         <section id="achievements" className="section container">
-          <motion.h2 className="section-title" {...fadeIn}>Technical Achievements</motion.h2>
+          <Motion.h2 className="section-title" {...fadeIn}>Technical Achievements</Motion.h2>
           <div className="stats-grid">
-            <motion.div className="stat-item glass" {...fadeIn}>
+            <Motion.div className="stat-item glass" {...fadeIn}>
               <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Terminal size={40} style={{ margin: '0 auto' }} /></div>
               <span className="stat-value">500+</span>
               <span className="stat-label">Problems on CodeChef</span>
               <p style={{ fontSize: '0.8rem', color: 'var(--accent-light)', marginTop: '0.5rem' }}>20+ Contests</p>
-            </motion.div>
-            <motion.div className="stat-item glass" {...fadeIn} transition={{ delay: 0.1 }}>
+            </Motion.div>
+            <Motion.div className="stat-item glass" {...fadeIn} transition={{ delay: 0.1 }}>
               <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Code2 size={40} style={{ margin: '0 auto' }} /></div>
               <span className="stat-value">100+</span>
               <span className="stat-label">Problems on LeetCode</span>
               <p style={{ fontSize: '0.8rem', color: 'var(--accent-light)', marginTop: '0.5rem' }}>15+ Contests</p>
-            </motion.div>
-            <motion.div className="stat-item glass" {...fadeIn} transition={{ delay: 0.2 }}>
+            </Motion.div>
+            <Motion.div className="stat-item glass" {...fadeIn} transition={{ delay: 0.2 }}>
               <div style={{ color: 'var(--accent-color)', marginBottom: '1rem' }}><Award size={40} style={{ margin: '0 auto' }} /></div>
               <span className="stat-value">AWS</span>
               <span className="stat-label">Academy Graduate</span>
               <p style={{ fontSize: '0.8rem', color: 'var(--accent-light)', marginTop: '0.5rem' }}>Cloud Foundations</p>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
 
         {/* Extracurricular Section */}
         <section id="extracurricular" className="section container">
-          <motion.h2 className="section-title" {...fadeIn}>Extracurricular Activities</motion.h2>
+          <Motion.h2 className="section-title" {...fadeIn}>Extracurricular Activities</Motion.h2>
           <div className="grid grid-2">
-            <motion.div
+            <Motion.div
               className="timeline-card glass"
               whileHover={{ y: -5 }}
               {...fadeIn}
@@ -280,9 +280,9 @@ const App = () => {
                   Boosted student participation by 40% through targeted outreach.
                 </li>
               </ul>
-            </motion.div>
+            </Motion.div>
 
-            <motion.div
+            <Motion.div
               className="timeline-card glass"
               whileHover={{ y: -5 }}
               {...fadeIn}
@@ -303,11 +303,11 @@ const App = () => {
                   Won Silver Medal in “Colors of Creativity” Art Competition among 50+ submissions.
                 </li>
               </ul>
-            </motion.div>
+            </Motion.div>
           </div>
         </section>
         <section id="contact" className="section container" style={{ textAlign: 'center' }}>
-          <motion.div
+          <Motion.div
             className="glass"
             style={{ padding: '4rem', maxWidth: '800px', margin: '0 auto' }}
             {...fadeIn}
@@ -322,7 +322,7 @@ const App = () => {
                 <Linkedin size={18} /> LinkedIn
               </a>
             </div>
-          </motion.div>
+          </Motion.div>
         </section>
       </main>
 
