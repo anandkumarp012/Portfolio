@@ -184,10 +184,11 @@ const App = () => {
           <div className="grid grid-3">
             {[
               {
-                title: "Demand Forecasting System",
-                img: forecastingImg,
-                tags: ["React", "FastAPI", "Python", "Prophet"],
-                desc: "AI-driven system using historical sales data to predict product demand and optimize inventory."
+                title: "ChatWithMe",
+                img: ChatWithMe,
+                frontend: ["React 19", "Tailwind CSS 4", "Axios", "Lucide React"],
+                backend: ["Node.js and Express 5", "Socket.IO", "MongoDB and Mongoose", "Cloudinary"],
+                desc: "Chat with me is a full-stack messaging application. The React client talks to an Express API for account and message operations, while Socket.IO keeps presence and new-message updates live. MongoDB stores accounts and conversations; Cloudinary stores uploaded images."
               },
               {
                 title: "Sentiment Analysis AI",
