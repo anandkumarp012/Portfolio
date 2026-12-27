@@ -24,7 +24,6 @@ import './App.css';
 
 // Project Images
 import musicImg from './assets/music.png';
-import sentimentImg from './assets/sentiment.png';
 
 const App = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -191,10 +190,10 @@ const App = () => {
                 desc: "Chat with me is a full-stack messaging application. The React client talks to an Express API for account and message operations, while Socket.IO keeps presence and new-message updates live. MongoDB stores accounts and conversations; Cloudinary stores uploaded images."
               },
               {
-                title: "Sentiment Analysis AI",
-                img: sentimentImg,
-                tags: ["AI/ML", "NLP", "Transformers"],
-                desc: "Analyzes e-commerce product reviews with 92% accuracy using Natural Language Processing."
+                title: "AI Resume Builder",
+                img: '/image.png',
+                tags: ["Next.js", "Inngest", "Gemini AI", "Neon DB"],
+                desc: "Automated the resume parsing and generation logic, reducing user application time from hours to under 10 minutes."
               },
               {
                 title: "Music Player Webpage",
